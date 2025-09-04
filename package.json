@@ -1,0 +1,26 @@
+{
+  "name": "validator-rewards-cli",
+  "version": "0.1.0",
+  "description": "CLI to list unpaid staking eras (in points) for a validator stash; works across legacy and paged-rewards runtimes.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "validator-rewards": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "ts-node src/cli.ts",
+    "exec": "tsc && node dist/cli.js"
+  },
+  "dependencies": {
+    "@polkadot/api": "^16.1.1",
+    "dotenv": "^16.4.5",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "@types/prompts": "^2.4.9",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
