@@ -17,19 +17,43 @@ function readWsFromEnv(): string | undefined {
     return process.env.WS_URL?.trim();
 }
 
+const NETWORK_ENDPOINTS = {
+    mainnet: 'wss://mainnet3.creditcoin.network/ws',
+    testnet: 'wss://rpc.cc3-testnet.creditcoin.network/ws'
+} as const;
+
+async function selectWsUrl(): Promise<string> {
+    const { network } = await prompts({
+        type: 'select',
+        name: 'network',
+        message: 'Select network',
+        choices: [
+            { title: 'Mainnet', value: 'mainnet' },
+            { title: 'Testnet', value: 'testnet' },
+            { title: 'Custom', value: 'custom' }
+        ],
+        initial: 0
+    });
+
+    if (network === 'mainnet') return NETWORK_ENDPOINTS.mainnet;
+    if (network === 'testnet') return NETWORK_ENDPOINTS.testnet;
+
+    const customInitial = readWsFromEnv() ?? 'wss://mainnet3.creditcoin.network/ws';
+    const { ws } = await prompts({
+        type: 'text',
+        name: 'ws',
+        message: 'Enter the node WebSocket endpoint:',
+        initial: customInitial,
+        validate: (v: string) =>
+            /^wss?:\/\//.test(v) ? true : 'Must start with ws:// or wss://'
+    });
+    return ws;
+}
+
 async function main() {
     const stashFlag = readFlag('stash');
 
-    const wsFromEnv = readWsFromEnv();
-
-    const wsUrl =
-        wsFromEnv ??
-        (await prompts({
-            type: 'text',
-            name: 'ws',
-            message: 'Enter the node WebSocket endpoint:',
-            initial: 'wss://rpc.cc3-testnet.creditcoin.network/ws'
-        })).ws;
+    const wsUrl = await selectWsUrl();
 
     const validatorStash =
         stashFlag ??
@@ -49,7 +73,9 @@ async function main() {
 
     let api: ApiPromise | undefined;
     try {
-        api = await connect();
+        // Pass the selected wsUrl into your connect helper
+        api = await connect(wsUrl);
+
         const activeEra = await getActiveEra(api);
         const unpaid = await getValidatorUnpaidRewards(api, validatorStash, activeEra);
 

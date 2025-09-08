@@ -11,9 +11,7 @@ export type UnpaidEraReward = {
     fullyClaimed: boolean;
 };
 
-export async function connect(): Promise<ApiPromise> {
-    return ApiPromise.create({ provider: new WsProvider(process.env.WS_URL), noInitWarn: true });
-}
+export async function connect(wsUrl: string): Promise<ApiPromise> { return ApiPromise.create({ provider: new WsProvider(wsUrl), noInitWarn: true }); }
 
 export async function getActiveEra(api: ApiPromise): Promise<number> {
     const activeEra: any = await api.query.staking.activeEra();
