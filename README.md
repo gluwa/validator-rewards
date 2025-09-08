@@ -33,6 +33,15 @@ npm i -g @gluwa/validator-rewards
 validator-rewards
 ```
 
+### Building from source:
+
+```bash
+git clone https://github.com/gluwa/validator-rewards.git
+cd validator-rewards
+npm i
+npm run exec
+```
+
 You’ll be asked to select a network:
 
 - Mainnet → `wss://mainnet3.creditcoin.network/ws`
