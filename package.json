@@ -1,6 +1,6 @@
 {
   "name": "@gluwa/validator-rewards",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "CLI to list unpaid staking eras (in points) for a validator stash; works across legacy and paged-rewards runtimes.",
   "license": "MIT",
   "type": "commonjs",
