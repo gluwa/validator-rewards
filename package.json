@@ -1,16 +1,21 @@
 {
-  "name": "validator-rewards-cli",
+  "name": "@gluwa/validator-rewards",
   "version": "0.1.0",
   "description": "CLI to list unpaid staking eras (in points) for a validator stash; works across legacy and paged-rewards runtimes.",
   "license": "MIT",
   "type": "commonjs",
+
   "bin": {
     "validator-rewards": "dist/cli.js"
   },
+  "main": "dist/cli.js",
+  "files": ["dist"],
+
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "ts-node src/cli.ts",
-    "exec": "tsc && node dist/cli.js"
+    "exec": "tsc && node dist/cli.js",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@polkadot/api": "^16.1.1",
@@ -22,5 +27,22 @@
     "@types/prompts": "^2.4.9",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5"
-  }
+  },
+
+  "engines": {
+    "node": ">=18"
+  },
+
+  "publishConfig": {
+    "access": "public"
+  },
+
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gluwa/validator-rewards.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gluwa/validator-rewards/issues"
+  },
+  "homepage": "https://github.com/gluwa/validator-rewards#readme"
 }
